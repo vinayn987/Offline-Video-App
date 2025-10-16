@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offline Video App</title>
+  <link rel="manifest" href="manifest.json" />
+</head>
+<body>
+  <h1>Welcome to Offline Video App</h1>
+  <video width="100%" controls>
+    <source src="A.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <script>
+    // Register service worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js')
+        .then(reg => console.log('Service Worker Registered', reg))
+        .catch(err => console.log('Service Worker Registration Failed', err));
+    }
+  </script>
+</body>
+</html>
